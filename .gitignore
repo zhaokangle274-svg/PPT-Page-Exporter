@@ -1,0 +1,17 @@
+# 压缩包 / 发行产物
+*.zip
+
+# 测试用 PPT 与临时文件
+*.tmp
+*.log
+Thumbs.db
+desktop.ini
+
+# 本地编辑器 / 系统目录
+.vscode/
+.idea/
+.DS_Store
+
+# Python 测试缓存（如有）
+__pycache__/
+*.pyc
