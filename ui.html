@@ -589,7 +589,7 @@
       S.slideCount = r.slideCount;
       S.slideW = r.slideWidth;
       S.slideH = r.slideHeight;
-      S.stamp = Date.now();
+      S.stamp = (r.stamp !== undefined && r.stamp !== null && r.stamp !== '') ? String(r.stamp) : String(Date.now());
       S.selected = {};
       S.selCount = 0;
       S.current = 1;
@@ -606,7 +606,6 @@
       S.prefix = stem;
 
       // 缩略图 URL 带本次打开的 stamp，强制刷新缓存
-      S.thumbStamp = S.stamp;
       renderThumbs();
       renderGrid();
       updateWidthLabels();
@@ -735,9 +734,10 @@
       var n = slides[idx];
       showProgress(done, total, '正在导出第 ' + n + ' 页…');
       api('/api/export-one', {
-        json: { slide: n, format: S.format, width: S.width, folder: folder, prefix: S.prefix }
+        json: { slide: n, format: S.format, width: S.width, folder: folder, prefix: S.prefix, stamp: S.stamp }
       }).then(function (r) {
         if (r.ok) { okCount++; files.push(r.file); }
+        else if (r.error === 'unauthorized') { fails.push({ n: n, error: '本地服务已重启，请关闭本窗口后重新双击「启动PPT导出器」再导出' }); }
         else { fails.push({ n: n, error: r.error || '导出失败' }); }
       }).catch(function (e) {
         fails.push({ n: n, error: (e && e.message) || String(e) });

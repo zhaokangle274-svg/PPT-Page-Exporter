@@ -251,6 +251,7 @@ function Handle-Open($ctx) {
         slideWidth  = $script:SlideW
         slideHeight = $script:SlideH
         slides      = $slides
+        stamp       = [string]$script:Stamp
         ms          = [int]$sw.ElapsedMilliseconds
     }
 }
@@ -258,6 +259,15 @@ function Handle-Open($ctx) {
 function Handle-ExportOne($ctx) {
     $d = Read-Json $ctx
     if ($null -eq $script:Pres) { Send-Json $ctx @{ ok = $false; error = '请先载入 PPT 文件' } 400; return }
+
+    # 文件版本校验：每个窗口载入文件时都会拿到一个 stamp。
+    # 如果服务端当前文件已被另一个窗口 / 另一次「打开 PPT」替换，就拒绝导出，
+    # 避免把另一个文件的第 N 页当成这个文件的第 N 页导出去（或误报页码超出范围）。
+    $reqStamp = ''
+    try { if ($d.PSObject.Properties['stamp'] -and $null -ne $d.stamp) { $reqStamp = [string]$d.stamp } } catch { }
+    if ($reqStamp -ne '' -and $reqStamp -ne [string]$script:Stamp) {
+        Send-Json $ctx @{ ok = $false; error = '此窗口的预览已过期：服务里的文件已被更换，请重新点「打开 PPT」载入这份文件后再导出' } 409; return
+    }
 
     $slide = 0
     try { $slide = [int]$d.slide } catch { }
