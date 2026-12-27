@@ -88,6 +88,7 @@ PPT单页导出器/
 ├── ui.html             # 全部界面与交互（单文件、原生 JS + CSS，无任何外部资源）
 ├── FolderPick.cs       # 系统原生文件夹选择框（IFileDialog），加载失败时回退 WinForms
 ├── 使用说明.txt         # 详细使用说明
+├── LICENSE             # MIT 开源许可证
 └── docs/               # README 配图
 ```
 
@@ -119,4 +120,4 @@ A：不支持。方案基于 Windows + Microsoft Office PowerPoint COM 接口，
 
 ## License
 
-可自由使用、修改与分享；如需以开源协议（如 MIT）正式发布，可在仓库根目录添加 `LICENSE` 文件。
+本项目基于 [MIT License](LICENSE) 开源，可自由使用、修改、分发与商用，请保留版权声明与许可声明。
