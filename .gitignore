@@ -15,3 +15,6 @@ desktop.ini
 # Python 测试缓存（如有）
 __pycache__/
 *.pyc
+
+# 本地推送辅助脚本（含个人环境配置，不公开）
+推送更新.bat
